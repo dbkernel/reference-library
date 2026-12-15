@@ -1,8 +1,27 @@
+
 [TOC]
 
+# reference-library
 
+> **中文简介**
+> 
+> 本仓库用于整理计算机领域参考资料，包含专业书籍、随书示例代码、在线文档、官方手册与开源源码。覆盖计算机基础、编程语言、数据库、存储等方向。上游官方仓库通过 git submodule 引入，便于同步上游更新。
 
-# reference-books
+> **English**
+> 
+> This repository collects computer reference resources, including books, accompanying sample code, online documents, official manuals and source code. It covers computer fundamentals, programming languages, databases, storage and other topics. Upstream official repositories are imported as git submodules for synchronization.
+
+## Submodule 常用操作
+```bash
+# 初次拉取（包含所有子模块）
+git clone --recursive https://github.com/dbkernel/reference-library.git
+
+# 已有仓库，拉取子模块
+git submodule update --init --recursive
+
+# 更新全部子模块到上游最新
+git submodule update --remote --recursive
+```
 
 ## 书籍（books）
 
@@ -10,8 +29,6 @@
 
 - [《Lex与Yacc》中文版.pdf](books/compiler-principles/lex-and-yacc_ZH_CN/Lex-and-Yacc-Chinese.pdf)
 - [《Lex与Yacc》中文原书代码](books/compiler-principles/lex-and-yacc_ZH_CN/source-code)
-
-
 
 ### 版本控制（version control）
 
@@ -24,7 +41,7 @@
 - C语言
   - [《C Primer Plus》第六版中文版原书代码和习题答案](book-code/programming-language/cpp-primer-plus-6th)
 - Golang
-  - [《The Go Programming Language》](books/programming-language/golang/gopl)：《Go语言圣经》英文原版，[下载及在线阅读地址]([https://www.gopl.io/)
+  - [《The Go Programming Language》](books/programming-language/golang/gopl)：《Go语言圣经》英文原版，[下载及在线阅读地址](https://www.gopl.io/)
   - [《Go语言圣经》中文版 - 柴树杉翻译](books/programming-language/golang/gopl-zh) ：Go语言圣经 [《The Go Programming Language》](http://gopl.io/) 中文版本，仅供学习交流之用。对于希望学习CGO、Go汇编语言等高级用法的同学，我们推荐[《Go语言高级编程》](https://github.com/chai2010/advanced-go-programming-book)开源图书。如果希望深入学习Go语言语法树结构，可以参考[《Go语法树入门——开启自制编程语言和编译器之旅》](https://github.com/chai2010/go-ast-book)。
   - [《Go语言高级编程》中文书 - 柴树杉](books/programming-language/golang/advanced-go-programming)
   - [《Go语言定制指南》中文书 - 柴树杉](books/programming-language/golang/go-ast) ：原名《Go语法树入门》。Go语法树是Go语言源文件的另一种语义等价的表现形式。而Go语言自带的`go fmt`和`go doc`等命令都是在Go语法树的基础之上分析工具。因此将Go语言程序作为输入数据，让我们语法树这个维度重新审视Go语言程序，我们将得到创建Go语言本身的技术。Go语法树由标准库的`go/ast`包定义，它是在`go/token`包定义的词法基础之上抽象的语法树结构。本书简单介绍语法树相关包的使用。如果想从头实现一个玩具Go语言可以参考[《从头实现µGo语言》](https://github.com/chai2010/ugo-compiler-book)。
@@ -37,14 +54,10 @@
 ### 数据库
 
 - [《设计数据密集型应用》DDIA中文版](books/databases/ddia-cn)
-
 - [《设计数据密集型应用》DDIA中文版 - 逐章精读](books/databases/ddia-cn-notes)
 - [《ClickHouse原理解析与应用实践》原书代码](book-code/databases/clickhouse/clickhouse-principle-analysis-and-practice)
 
-
-
 ### AI
-
 #### 1）零基础入门
 
 - 《Easy RL：强化学习教程》，作者：王琦，杨毅远，江季
@@ -90,12 +103,11 @@
   > 大自然为人类的发明创造提供了源源不断的灵感。这本书介绍了基于基因、鸟类、蚂蚁、细胞和树的算法，这些算法可用于查找最佳路径、识别模式、查找数据背后的公式，甚至模拟简单的生命等虽然算法的灵感来源是大自然，但读者不必具备生物学知识也能读懂本书。
 
 - 《人工智能算法 卷3 深度学习和神经网络》，作者：[美]杰弗瑞·希顿(Jeffery Heaton)
-
-  - 原作者最初打算编写5部曲的，貌似没完成
-
+  > 原作者最初打算编写5部曲的，貌似没完成
+  >
   > 自人工智能领域兴起，深度学习和神经网络就一直是人工智能的支柱。现在，令人兴奋的新技术（例如深度学习和卷积）正在将神经网络带入一个全新的方向。在这本书中，作者将演示各种现实世界任务中的神经网络，例如图像识别和数据科学。我们研究了当前的神经网络技术，包括ReLU 激活、随机梯度下降、交叉熵、正则化、Dropout 及可视化等。
 
-- 《Python神经网络编程》，作者：[英塔里克·拉希德(Tariq Rashid)
+- 《Python神经网络编程》，作者：[英]塔里克·拉希德(Tariq Rashid)
 
   > 如果只读一本神经网络入门图书，请选择这本基于Python3.5对神经网络精彩解读的美亚五星畅销书《Python神经网络编程》。在这本书中，作者用轻松的笔触，一步一步揭示了神经网络的数学思想，并介绍如何使用Python编程语言开发神经网络。通过这本书，你将学习使用Python开发自己的神经网络，训练它识别手写数字，甚至可以与专业的神经网络相媲美！
 
@@ -108,7 +120,6 @@
   > 《GAN实战》由英国创企孵化器Founders Factory计算机视觉领域的联合创始人Jakub Langr与美国纽约一家初创公司的高级产品经理Vladimir Bok合力写就。这本书主要介绍构建和训练生成对抗网络（GAN）的方法。书中给出了大量的示例，教读者学习针对不同的场景训练不同的GAN，进而完成生成高分辨率图像、实现图像到图像的转换、生成对抗样本以及目标数据等任务，让所构建的系统变得智能、有效和快速！
 
 #### 3）应用实战
-
 - 《百面机器学习》，作者：葫芦娃
 
   > “不积跬步，无以至千里”。这本书从特征工程、模型评估、降维等经典机器学习领域出发，构建一个算法工程师必备的知识体系；还收集了在近年算法工程师的笔试、面试中出现过的100多道机器学习的题目；讲述了很多算法背后的小故事，增加了读者对问题的理解。希望你能通过这本书为你铺设的道路，快速通往目标！
@@ -133,8 +144,6 @@
 
   > 在机器学习算法的实际应用中，我们不仅要知道算法的原理，也要了解如何评估算法上线服务的可靠性。这本美团高级算法工程师全新力作《机器学习算法评估实战》就能帮助你彻底解决：算法如何设计?算法如何评估?等问题。并且，这本书深入细节，对多种算法进行简洁明了的图解以及条理清晰的实例推导，让初入机器学习算法领域的读者更好容易理解各种经典模型的原理，是一本难得的佳作。
 
-
-
 ## 手册（reference manual）
 
 ### 数据库
@@ -142,7 +151,6 @@
 - 关系型数据库
   - PostgreSQL：
     - [PostgreSQL中文手册](reference-manual/databases/postgresql/pgdoc-cn/)
-
   - Postgres-X2：
     - [Postgres-X2官方英文手册](reference-manual/databases/postgresql/postgres-x2)
     - [《Postgres-XC Concept, Implementation and Achievements》.pdf 英文原版手册，讲解架构及源码实现](reference-manual/databases/postgresql/pgx2-implementation/XCimplementation/pgxc.pdf)
@@ -155,14 +163,12 @@
   - [goleveldb非官方中文手册](reference-manual/databases/leveldb/goleveldb-handbook)
     - [在线地址](https://leveldb-handbook.readthedocs.io/zh/latest/index.html)
 
-
 ### 编程语言
 
 - Golang：
   - [Golang标准库和部分第三方包的包文档中文翻译](reference-manual/programming-language/golang/golang-pkgdoc)
 
 ## 图片及其他素材
-
 ### 数据库
 
 - MySQL
